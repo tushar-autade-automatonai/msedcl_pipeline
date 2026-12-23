@@ -1,0 +1,225 @@
+# How every template column gets filled. Column names come from the Excel template;
+# a template column that is not listed here is left blank and reported.
+#
+# source: gps    - from the Top view coordinates / altitude
+#         system - derived by the pipeline
+#         master - only from the project's feeder_info.yaml (never guessed)
+#         vlm    - read from the images; "Not Visible" / "Not Applicable" allowed
+#         blank  - backend, field records or instruments; never filled
+# Any column listed under `values:` in feeder_info.yaml overrides everything else.
+#
+# `allowed` lists come from the team's labeling-sheet dropdowns and the values found in
+# filled templates. Edit them here; excel data-validation lists in a template win.
+
+attributes:
+  latitude: {source: gps, type: float}
+  longitude: {source: gps, type: float}
+  location_code_x: {source: gps, type: float}
+  location_code_y: {source: gps, type: float}
+  dgps_coordinates: {source: gps}
+  altitude: {source: gps, type: float}
+  drone_image_reference: {source: system}
+  pole_condition_photo: {source: system}
+
+  substation_code: {source: master}
+  feeder_code: {source: master}
+  landmark: {source: master}
+  address: {source: master}
+  scheme_code: {source: master}
+  scheme_name: {source: master}
+  dtc_id: {source: master}
+  ownership: {source: master}
+  feeder_route_name: {source: master}
+  division: {source: master}
+  sub_division: {source: master}
+  section: {source: master}
+  line_staff_name: {source: master}
+  dtc_master_code: {source: master}
+  dtc_master_name: {source: master}
+  dtc_master_display_name: {source: master}
+  dtc_master_capacity: {source: master}
+  dtc_master_number_of_lt_circuits: {source: master}
+  dtc_master_high_voltage_side_kv: {source: master}
+  dtc_master_low_voltage_side_volts_kv: {source: master}
+  line_master_code: {source: master}
+  line_master_name: {source: master}
+  line_master_display_name: {source: master}
+  line_master_conductor_type: {source: master}
+  line_master_conductor_size: {source: master}
+  line_master_phase: {source: master}
+  line_master_conductor_category: {source: master}
+  line_master_feeder_type: {source: master}
+  line_master_feeder_feeding_type: {source: master}
+  line_master_numer_of_circuits: {source: master}
+  line_master_flag: {source: master}
+  line_master_length_of_conductor: {source: master}
+  line_master_feeder_category: {source: master}
+  line_master_network_topology: {source: master}
+  line_master_electric_trace_weight: {source: master}
+  line_master_feeder_id_2: {source: master}
+  line_master_feeder_info: {source: master}
+
+  remarks: {source: blank}
+  previous_pole_id: {source: blank}
+  pole_number_id: {source: blank}
+  pole_number_id_is_manual: {source: blank}
+  pole_number: {source: blank}
+  previous_pole_number: {source: blank}
+  no_of_circuits_initial: {source: blank}
+  surveyor_remarks: {source: blank}
+  installation_date: {source: blank}
+  earthing_resistance: {source: blank}
+  conductor_size: {source: blank}
+  span_length: {source: blank}
+  route_sequence_no: {source: blank}
+  adjacent_pole_id_prev: {source: blank}
+  adjacent_pole_id_next: {source: blank}
+  next_pole_id: {source: blank}
+  qr_code_rfid_tag: {source: blank}
+  gis_feature_id: {source: blank}
+  clearance_from_ground: {source: blank}
+  nearby_tree_height: {source: blank}
+  thermography_reading: {source: blank}   # needs a thermal camera; RGB photos cannot give it
+  maintenance_date_last: {source: blank}
+  remarks_observation: {source: blank}
+  verification_by: {source: blank}
+  verification_date: {source: blank}
+  inspection_frequency: {source: blank}
+
+  # ---- visual attributes ----
+  pole_category: {source: vlm, view: front, allowed: [LT Pole, HT Pole, HT and LT Pole, DT Pole], hint: "HT: few pin/disc insulators on cross arms. LT: shackle insulators, 4-5 wires or AB cable."}
+  voltage_level: {source: vlm, view: close, allowed: [LT, 11kV, 33kV]}
+  pole_application: {source: vlm, view: front, allowed: [LT, HT, Street Light, DP]}
+  pole_type: {source: vlm, view: front, allowed: [RSJ, PSC, Other], hint: "Judge the material from the Close view at the pole top. PSC = grey or beige concrete, solid rectangular section, rough surface, often chipped at the top, may show rust stains. RSJ = thin steel I-beam with visible flanges and a web, evenly dark or rusty metal. A dark shaded side does not make it steel."}
+  pole_class: {source: vlm, view: front, allowed: [Single Pole, Double Pole, Four Pole]}
+  pole_structure: {source: vlm, view: top, allowed: [Single, Dual, Multiple]}
+  pole_condition: {source: vlm, view: close, allowed: [Good, Painted, Rusted, Damaged, Cracked]}
+  shared_double_supply: {source: vlm, view: close, allowed: [Yes, No]}
+  shared: {source: vlm, view: close, allowed: [Yes, No], hint: "Two different lines carried by one pole."}
+  type_of_light_fixture_street_light: {source: vlm, view: front, allowed: [Lamp, None]}
+  street_light_fixture: {source: vlm, view: front, allowed: [Provided, Not Provided]}
+  cut_point:
+    source: vlm
+    view: top
+    allowed: [Yes, No]
+    priority: true
+    guide: >-
+      Yes if the conductors are mechanically cut at this pole: on the SAME wire there is a tension (strain)
+      insulator string on BOTH sides of the support (disc on HT, shackle pairs on LT), usually bridged by a
+      slack jumper wire looping around or under the cross arm. No if the wire runs unbroken over a pin
+      insulator or a single shackle. Strain strings on one side only, with no wire on the other, is a dead
+      end, not a cut point. In the Top view follow one wire across the pole to decide.
+  end_point:
+    source: vlm
+    view: top
+    allowed: [Yes, No]
+    priority: true
+    guide: >-
+      Yes only if the line stops here: in the Top view the conductors leave in one direction and nothing
+      continues on the other side (an underground cable or transformer connection does not continue the line).
+  cable_line_placement: {source: vlm, view: close, allowed: [Horizontal, Vertical]}
+  circuit_configuration: {source: vlm, view: close, allowed: [Horizontal, Vertical]}
+  pole_support: {source: vlm, view: front, allowed: [Yes, No], hint: "Stay wire or support stud present."}
+  stay_set_provided: {source: vlm, view: front, allowed: [Yes, No]}
+  number_of_stays: {source: vlm, view: front, type: int, requires: {stay_set_provided: "Yes"}}
+  guy_stay_wire_condition: {source: vlm, view: close, allowed: [Good, OK, Loose, Damaged], requires: {stay_set_provided: "Yes"}}
+  stay_insulator: {source: vlm, view: close, allowed: [Yes, No]}
+  number_of_stay_insulators: {source: vlm, view: close, type: int, requires: {stay_insulator: "Yes"}}
+  earth: {source: vlm, view: front, allowed: [Yes, No]}
+  earthing_provided: {source: vlm, view: front, allowed: [Yes, No]}
+  pole_muffing: {source: vlm, view: front, allowed: [Yes, No], hint: "Concrete collar around the pole base."}
+  foundation_type: {source: vlm, view: front, allowed: [Natural, RCC]}
+  base_condition: {source: vlm, view: front, allowed: [Intact, Damaged]}
+  guarding: {source: vlm, view: top, allowed: [Yes, No]}
+  cross_arm_type:
+    source: vlm
+    view: close
+    allowed: [MS Flat, V Cross, Angle, Channel, None]
+    priority: true
+    guide: >-
+      A cross arm is a horizontal member carrying insulators. MS Flat: thin flat strip. Angle: L-shaped
+      section showing two faces at a right angle. Channel: deeper U-shaped section. V Cross: two members
+      forming a V with the pole. If the pole has no cross arm answer "None"; if the section shape
+      cannot be resolved answer "Not Visible".
+  cross_arm_condition: {source: vlm, view: close, allowed: [Good, Painted, Rusted, Damaged]}
+  number_of_cross_arms: {source: vlm, view: close, type: int}
+  top_clamp_bracket: {source: vlm, view: close, allowed: [Provided, Not Provided]}
+  pole_number_marking: {source: vlm, view: close, allowed: [Present, Missing]}
+  painted_pole_number: {source: vlm, view: close, hint: "Only the exact characters you can read on the pole."}
+  painting_condition: {source: vlm, view: front, allowed: [Good, Painted, Faded, Rusted]}
+  anti_climbing_device: {source: vlm, view: front, allowed: [Provided, Not Provided]}
+  transformer_mounted: {source: vlm, view: front, allowed: [Yes, No]}
+  junction_box_fuse_set: {source: vlm, view: front, allowed: [Yes, No]}
+  line_type: {source: vlm, view: close, allowed: [HT, LT, Mixed]}
+  conductor_type: {source: vlm, view: close, allowed: [ACSR, AAAC, AB Cable, Both], hint: "AB Cable = one thick black insulated bundle. ACSR/AAAC = bare wires."}
+  no_of_circuits:
+    source: vlm
+    view: close
+    type: int
+    priority: true
+    guide: >-
+      A circuit is one complete set of conductors running along the line (HT: 3 phase wires; LT: a set of
+      3 to 5 bare wires, or one AB cable bundle). Trace the wires in the Top view: a tap or service drop to a
+      house is not a circuit, and a line that only changes direction at this pole is still the same circuit.
+      In remarks say how many wire sets you traced.
+      Method: in the Top view count the long parallel wires on ONE side of the pole. HT: circuits = wires / 3
+      (3 parallel wires = 1 circuit, 6 = 2). The same wires continuing on the other side are not a new
+      circuit. Ignore jumpers, stay wires, thin telephone or cable-TV wires crossing at another angle,
+      shadows of wires on the ground, and lines on neighbouring structures. A transformer or isolator
+      mounted on the pole does not hide the incoming wires: count them where they are away from the pole.
+  no_of_insulators:
+    source: vlm
+    view: close
+    type: int
+    priority: true
+    guide: >-
+      Count the insulators that carry conductors on the target pole only. Go level by level from the top
+      (top bracket, each cross arm, then lower shackle points) and count left to right. Count each insulator
+      once even if it appears in several photos. Do not count stay-wire egg insulators, the street-light
+      arm, or insulators of a neighbouring pole. List the count per level in remarks, e.g. "top 1, arm1 2".
+      Typical patterns, to check your count against (the photos win if they differ): HT straight pole, one
+      circuit = 3 pin insulators (1 on the top bracket, 2 on the cross arm). HT dead end = 3 disc strings.
+      HT cut point = 6 disc strings (3 each side), sometimes plus 1-3 pin insulators carrying jumpers.
+      One disc STRING of several stacked discs counts as 1. In the Top view a string is the short ribbed
+      section between the cross arm and the start of the bare wire. Lightning arresters, drop-out fuses,
+      isolator posts and transformer bushings are not line insulators.
+  insulator_type:
+    source: vlm
+    view: close
+    allowed: [Pin, Disc, Shackle, Mixed]
+    priority: true
+    guide: >-
+      Pin: upright, ribbed, mounted on a vertical pin on TOP of the cross arm, wire tied over its head.
+      Disc: flat round discs strung HORIZONTALLY between the cross arm and the wire end, under tension.
+      Shackle: small spool or drum held between two metal straps on the side of the pole, typical for LT.
+      Mixed: two of these types are clearly present. Judge by shape and mounting, not by what is usual.
+  insulator_condition: {source: vlm, view: close, allowed: [OK, Good, Broken]}
+  jumper_condition: {source: vlm, view: close, allowed: [OK, Damaged]}
+  jumper_type: {source: vlm, view: close, allowed: [Aluminium, Insulated]}
+  lt_tap_off: {source: vlm, view: close, allowed: [Yes, No]}
+  neutral_provided: {source: vlm, view: close, allowed: [Yes, No]}
+  line_angle: {source: vlm, view: top, allowed: [Straight, Medium, Sharp], hint: "Change of line direction at this pole, seen from above."}
+  line_crossing_type: {source: vlm, view: top, allowed: [Road, Rail, River, None]}
+  crossing_details: {source: vlm, view: top}
+  nearby_landmark: {source: vlm, view: top}
+  lean_tilt_observed: {source: vlm, view: front, allowed: [Yes, No]}
+  tree_encroachment:
+    source: vlm
+    view: top
+    allowed: [Yes, No]
+    priority: true
+    guide: >-
+      Yes only if branches or leaves touch, cross or are about to touch the pole, its hardware or the
+      conductors leaving it. Check every wire direction in the Top view, then confirm height in the Front
+      view: a tree below the wires that only overlaps them from above is No. Name the side in remarks.
+  clearance_from_building_road: {source: vlm, view: top, allowed: [Safe, Unsafe]}
+  rust_corrosion_observed: {source: vlm, view: close, allowed: [Yes, No]}
+  damage_level: {source: vlm, view: close, allowed: [None, Minor, Major]}
+  maintenance_required: {source: vlm, view: close, allowed: [Yes, No]}
+  asset_health_index: {source: vlm, view: front, type: int, hint: "1-100 overall visual health."}
+  safety_compliance_status: {source: vlm, view: front, allowed: [OK, Not OK]}
+  # filled in the team's reference sheets and judgeable from photos; feeder_info.yaml still overrides
+  pole_height: {source: vlm, view: front, type: float, always_review: true, hint: "Metres above ground, commonly 8, 9 or 11. Only if the whole pole and its base are visible."}
+  area_classification: {source: vlm, view: top, allowed: [Urban, Rural]}
+  line_master_conductor_material: {source: vlm, view: close, allowed: [AAAC, ACSR, AB Cable], always_review: true}
+  line_master_number_of_conductors: {source: vlm, view: close, type: int, hint: "Wires of one line span, neutral included."}

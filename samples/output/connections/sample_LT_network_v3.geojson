@@ -1,0 +1,108 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.32,
+          19.86,
+          500.0
+        ]
+      },
+      "properties": {
+        "pole_id": "POLE_001",
+        "degree": 1,
+        "is_junction": false,
+        "virtual": false,
+        "image": "DJI_0001.JPG",
+        "timestamp": "2026-08-01T10:00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.32,
+          19.8608,
+          500.0
+        ]
+      },
+      "properties": {
+        "pole_id": "POLE_002",
+        "degree": 2,
+        "is_junction": false,
+        "virtual": false,
+        "image": "DJI_0004.JPG",
+        "timestamp": "2026-08-01T10:05:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.32,
+          19.8616,
+          500.0
+        ]
+      },
+      "properties": {
+        "pole_id": "POLE_003",
+        "degree": 1,
+        "is_junction": false,
+        "virtual": false,
+        "image": "DJI_0007.JPG",
+        "timestamp": "2026-08-01T10:10:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.32,
+            19.86
+          ],
+          [
+            75.32,
+            19.8608
+          ]
+        ]
+      },
+      "properties": {
+        "from_pole": "POLE_001",
+        "to_pole": "POLE_002",
+        "distance_m": 88.6,
+        "edge_type": "branch",
+        "flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.32,
+            19.8608
+          ],
+          [
+            75.32,
+            19.8616
+          ]
+        ]
+      },
+      "properties": {
+        "from_pole": "POLE_002",
+        "to_pole": "POLE_003",
+        "distance_m": 88.6,
+        "edge_type": "branch",
+        "flagged": false
+      }
+    }
+  ]
+}

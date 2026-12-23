@@ -1,0 +1,5 @@
+Seq,Pole ID,Latitude,Longitude,Altitude (m),Degree,Type,Source,Connected To,Distance (m),Image Filename,Timestamp
+1,POLE_001,19.86,75.32,500.0,1,normal,photo,POLE_002,88.6,DJI_0001.JPG,2026-08-01T10:00:00
+2,POLE_002,19.8608,75.32,500.0,2,normal,photo,POLE_001,88.6,DJI_0004.JPG,2026-08-01T10:05:00
+2,POLE_002,19.8608,75.32,500.0,2,normal,photo,POLE_003,88.6,DJI_0004.JPG,2026-08-01T10:05:00
+3,POLE_003,19.8616,75.32,500.0,1,normal,photo,POLE_002,88.6,DJI_0007.JPG,2026-08-01T10:10:00

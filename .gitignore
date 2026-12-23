@@ -1,0 +1,15 @@
+.env
+.venv/
+data/
+models/
+datasets/
+runs/
+__pycache__/
+*.pt
+dashboard/web/node_modules/
+.env.*
+!.env.example
+.pytest_cache/
+dashboard/web/dist/
+dashboard/screenshots/
+/*.xlsx

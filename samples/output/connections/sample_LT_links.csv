@@ -1,0 +1,6 @@
+Segment,From Pole,From Latitude,From Longitude,To Pole,To Latitude,To Longitude,Distance (m),Confidence,From Image,To Image
+1,P1,19.8600000,75.3200000,P2,19.8608000,75.3200000,88.6,OK,DJI_0001.JPG,DJI_0004.JPG
+1,P2,19.8608000,75.3200000,P3,19.8616000,75.3200000,88.6,OK,DJI_0004.JPG,DJI_0007.JPG
+
+TOTAL FEEDER DISTANCE,,,,,,,177.2,0.177 km
+Links,2,Poles,3

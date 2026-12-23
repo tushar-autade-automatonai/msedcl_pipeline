@@ -1,0 +1,11 @@
+# Copy to data/projects/<project>/feeder_info.yaml (or upload it in the dashboard).
+# Everything here is written to every pole row of the project and overrides the VLM.
+values:
+  substation_code: "000000"
+  feeder_code: "000"
+  landmark: "Near <DTC name>"
+  address: "<DTC>, <Feeder>, <Substation>"
+  ownership: MSEDCL
+  # area_classification: Urban  # set it to skip the VLM estimate
+  # pole_category: LT Pole      # set when the whole batch is one category
+  # pole_height: 8

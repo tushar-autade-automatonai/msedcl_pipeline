@@ -1,0 +1,3 @@
+From Image,To Image,Distance (m),Edge Type,Status
+DJI_0001.JPG,DJI_0004.JPG,88.6,branch,"MEDIUM: time-chain, 300s after previous"
+DJI_0004.JPG,DJI_0007.JPG,88.6,branch,"MEDIUM: time-chain, 300s after previous"

@@ -1,0 +1,68 @@
+{
+  "running": false,
+  "stage": "finished",
+  "started": "2026-12-23T00:10:51",
+  "progress": "",
+  "results": {
+    "segregation": {
+      "front": 3,
+      "close": 2,
+      "top": 3,
+      "unknown": 0
+    },
+    "grouping": {
+      "poles": 3,
+      "unassigned": 0,
+      "near_duplicates": 0
+    },
+    "gps": {
+      "updated": 5,
+      "failed": 0,
+      "no_top_gps": 0
+    },
+    "validation": {
+      "ready": 2,
+      "blocked": 1
+    },
+    "connections": {
+      "links": 2,
+      "poles_linked": 3
+    },
+    "excel": {
+      "report": "sample_full_report_20261223_001053_968.xlsx",
+      "import": "sample_import_20261223_001053_968.xlsx",
+      "gps_csv": "sample_gps_validation_20261223_001053_968.csv",
+      "rows_in_import": 2,
+      "poles": 3,
+      "attributes_to_verify": 0
+    }
+  },
+  "finished": "2026-12-23T00:10:54",
+  "statistics": {
+    "total_images": 8,
+    "front": 3,
+    "close": 2,
+    "top": 3,
+    "unknown_view": 0,
+    "corrupt_images": 0,
+    "poles": 3,
+    "poles_processed": 0,
+    "failed_groups": 1,
+    "gps": {
+      "Assigned & Verified": 5,
+      "Source (Top)": 3
+    },
+    "vlm": {
+      "pending": 3
+    },
+    "attributes_to_verify": 0,
+    "outputs": {
+      "report": "sample_full_report_20261223_001053_968.xlsx",
+      "import": "sample_import_20261223_001053_968.xlsx",
+      "gps_csv": "sample_gps_validation_20261223_001053_968.csv",
+      "rows_in_import": 2,
+      "poles": 3,
+      "attributes_to_verify": 0
+    }
+  }
+}

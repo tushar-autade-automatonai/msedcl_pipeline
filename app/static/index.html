@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSEDCL Pole Mapping</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>MSEDCL Pole Mapping</h1>
+  <label>Project <input id="project" value="survey1" size="14"></label></header>
+<main>
+<section class="card">
+  <h2>1. Upload and run</h2>
+  <div class="row">
+    <input type="file" id="files" multiple accept=".jpg,.jpeg,.png,.zip,.srt">
+    <label>or a folder <input type="file" id="folder" webkitdirectory multiple></label>
+  </div>
+  <div class="row">
+    <label>Template <select id="template"></select></label>
+    <label>Add template <input type="file" id="newTemplate" accept=".xlsx"></label>
+    <label>Feeder info (.yaml) <input type="file" id="feeder" accept=".yaml,.yml"></label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="useVlm" checked> Run VLM analysis</label>
+    <button id="go">Upload &amp; run pipeline</button>
+    <button id="rerun" class="alt">Run again</button>
+    <span id="message"></span>
+  </div>
+  <progress id="bar" value="0" max="1" hidden></progress>
+</section>
+<section class="card">
+  <h2>2. Status</h2>
+  <div id="runState"></div>
+  <div id="tiles" class="tiles"></div>
+  <div class="row">
+    <button data-dl="report">Download full report (.xlsx)</button>
+    <button data-dl="import">Download import sheet (.xlsx)</button>
+    <button data-dl="gps_csv">GPS validation (.csv)</button>
+    <button id="regen" class="alt">Rebuild Excel after corrections</button>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Review</h2>
+  <div class="row">
+    <label><input type="checkbox" id="onlyIssues" checked> Only poles that need attention</label>
+    <button id="prev" class="alt">Prev</button><span id="page"></span><button id="next" class="alt">Next</button>
+    <button id="refresh" class="alt">Refresh</button>
+  </div>
+  <div id="poles"></div>
+</section>
+<section class="card"><h2>Recent problems</h2><table id="errors"></table></section>
+</main>
+<dialog id="dialog"><div class="row"><h3 id="dialogTitle"></h3><button id="close" class="alt">Close</button></div>
+<div id="dialogBody"></div></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

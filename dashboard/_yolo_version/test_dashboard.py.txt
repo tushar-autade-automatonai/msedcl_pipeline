@@ -1,0 +1,89 @@
+import io
+import time
+import zipfile
+
+import pytest
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from dashboard import server, stages
+from dashboard.srt import match_images, parse_srt
+
+SRT = """1
+00:00:00,000 --> 00:00:00,033
+FrameCnt: 1
+2026-07-20 15:54:44.692
+[latitude: 19.87026] [longitude: 75.33381] [rel_alt: 15.800 abs_alt: 637.152]
+
+2
+00:00:00,033 --> 00:00:00,066
+FrameCnt: 2
+2026-07-20 15:54:45.000
+[latitude: 0.000000] [longitude: 0.000000] [rel_alt: 1.0 abs_alt: 2.0]
+"""
+
+
+def jpeg() -> bytes:
+    out = io.BytesIO()
+    Image.new("RGB", (320, 240), (90, 120, 60)).save(out, "JPEG")
+    return out.getvalue()
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(server, "ROOT", tmp_path)
+    monkeypatch.setattr(stages, "model_info", lambda: {"configured": False, "path": "", "classes": [],
+                                                       "message": "YOLO model not configured"})
+
+    def missing():
+        raise RuntimeError("YOLO model not configured")
+
+    monkeypatch.setattr(stages, "load_model", missing)
+    return TestClient(server.app)
+
+
+def test_srt_parsing_and_matching():
+    parsed = parse_srt(SRT)
+    assert len(parsed["records"]) == 1 and parsed["invalid"] == 1
+    rows = match_images([{"id": "a", "name": "DJI_20260720155446_1.JPG"}, {"id": "b", "name": "nogps.jpg"}],
+                        parsed["records"])
+    by_id = {r["id"]: r for r in rows}
+    assert by_id["a"]["source"] == "SRT" and by_id["a"]["lat"] == 19.87026
+    assert by_id["b"]["source"] == "none" and by_id["b"]["lat"] is None
+
+
+def test_approval_gates_and_missing_model(client):
+    def view(pid):
+        for _ in range(100):
+            data = client.get(f"/api/projects/{pid}").json()
+            if not data["busy"]:
+                return data
+            time.sleep(0.05)
+        raise AssertionError("stage did not finish")
+
+    pid = client.post("/api/projects", json={"name": "t"}).json()["id"]
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("folder/DJI_20260720155446_1.jpg", jpeg())
+        z.writestr("folder/flight.srt", SRT)
+    client.post(f"/api/projects/{pid}/files", files=[("files", ("survey.zip", archive.getvalue()))])
+    data = view(pid)
+    assert len(data["images"]) == 1 and len(data["srt"]) == 1
+    url = f"/api/projects/{pid}/stages"
+    assert client.post(f"{url}/preprocess/run").status_code == 409
+    for stage in ("upload", "preprocess"):
+        client.post(f"{url}/{stage}/run")
+        assert view(pid)["stages"][stage]["status"] == "Awaiting Validation"  # never auto-approved
+        assert client.post(f"{url}/{stage}/approve").status_code == 200
+    refused = client.post(f"{url}/detect/run")
+    assert refused.status_code == 409 and "not configured" in refused.json()["detail"]
+    assert not any(i.get("detections") for i in view(pid)["images"].values())
+
+    client.post(f"{url}/preprocess/reject", json={"reason": "redo"})
+    after = view(pid)["stages"]
+    assert after["preprocess"]["status"] == "Rejected" and after["detect"]["status"] == "Pending"
+
+
+def test_cross_origin_write_is_refused(client):
+    response = client.post("/api/projects", json={"name": "x"}, headers={"Origin": "http://evil.example"})
+    assert response.status_code == 403
